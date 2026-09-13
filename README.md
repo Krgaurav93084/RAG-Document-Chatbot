@@ -1,4 +1,4 @@
-# Project 1 — Enterprise RAG Document Chatbot
+# Enterprise RAG Document Chatbot
 
 This repository is a compact Python reference implementation derived from the supplied project report for the **Enterprise Document Intelligence & Retrieval-Augmented Generation (RAG) Q&A Chatbot**. The report describes a production architecture using Python, LangChain/LangGraph, Pinecone, OpenAI GPT-4o, FastAPI and AWS. 
 
