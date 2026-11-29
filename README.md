@@ -10,7 +10,7 @@ This repository is a compact Python reference implementation derived from the su
 - Context assembly
 - Optional OpenAI GPT-4o generation
 - Source citation formatting
-- Basic grounding/citation guardrail
+- Citation identifier validation and zero-relevance abstention
 - Health endpoint
 
 The supplied report describes additional production components such as OCR, SharePoint/S3 ingestion, Pinecone metadata filtering, BM25 + vector RRF, cross-encoder reranking, LangGraph orchestration, RAGAS evaluation, RBAC, Docker/AWS deployment and observability. Those are intentionally represented as extension points rather than pretending this small demo is the complete production system.
@@ -98,6 +98,10 @@ Without an API key, the project uses a deterministic local response so that the 
 ## Mapping to the supplied report
 
 The report specifies structural/recursive chunking, `text-embedding-3-large`, Pinecone, hybrid BM25 + vector retrieval with RRF, cross-encoder reranking, LangChain/LangGraph, GPT-4o, guardrails, FastAPI, RBAC and RAGAS evaluation. The demo keeps the core RAG idea executable in one Python file while avoiding fake cloud credentials or inaccessible enterprise systems.
+
+## Reproducible evaluation
+
+Run `python evaluation.py` after installing the dependencies above. The benchmark uses the four bundled synthetic documents and reports retrieval Precision@3, Recall@3, MRR and latency, plus citation and department-filter checks. It does not measure generation faithfulness or prove production RBAC (department is caller-supplied), prompt-injection immunity, Pinecone or AWS deployment.
 
 ## Suggested production extensions
 
